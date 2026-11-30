@@ -3,236 +3,1277 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3D Assets — Catalog</title>
+    <title>3D Assets — Interactive Showcase</title>
     <style>
       :root {
-        --bg: #0b0c10;
-        --card: #14161d;
-        --line: #232733;
-        --text: #e8eaf0;
-        --muted: #8b90a0;
+        --bg: #07080d;
+        --bg-elevated: #0f111a;
+        --card: #131622;
+        --card-hover: #181c2c;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(122, 162, 255, 0.45);
+        --text: #eef0f6;
+        --muted: #8b92a8;
         --accent: #7aa2ff;
+        --accent-soft: rgba(122, 162, 255, 0.14);
+        --warn: #ffb86b;
+        --warn-bg: rgba(255, 184, 107, 0.12);
+        --radius: 16px;
       }
-      * { box-sizing: border-box; }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
       body {
         margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+        padding: 0;
+        min-height: 100%;
         background: var(--bg);
         color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
       }
-      header {
-        padding: 48px 32px 24px;
-        max-width: 1200px;
+
+      body.viewer-open {
+        overflow: hidden;
+      }
+
+      /* Subtle ambient background */
+      .bg-glow {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(60% 45% at 15% 0%, rgba(92, 128, 255, 0.14), transparent 70%),
+          radial-gradient(50% 40% at 85% 10%, rgba(168, 85, 247, 0.1), transparent 70%);
+      }
+
+      .shell {
+        position: relative;
+        z-index: 1;
+        max-width: 1320px;
         margin: 0 auto;
+        padding: 40px 28px 72px;
       }
-      h1 { margin: 0 0 8px; font-size: 32px; font-weight: 600; }
-      header p { margin: 0; color: var(--muted); }
+
+      header {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-bottom: 32px;
+      }
+
+      .hero-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .title-block h1 {
+        margin: 0 0 8px;
+        font-size: clamp(28px, 4vw, 42px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        background: linear-gradient(135deg, #ffffff 0%, #a8bfff 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .title-block p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 15px;
+        max-width: 560px;
+        line-height: 1.5;
+      }
+
+      .stats-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--bg-elevated);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 13px;
+        white-space: nowrap;
+      }
+
+      .stats-pill strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .controls-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
       .filters {
         display: flex;
-        gap: 8px;
         flex-wrap: wrap;
-        margin-top: 20px;
+        gap: 8px;
       }
+
       .filters button {
-        background: transparent;
+        background: var(--bg-elevated);
         color: var(--muted);
         border: 1px solid var(--line);
         border-radius: 999px;
-        padding: 6px 14px;
+        padding: 8px 16px;
         font: inherit;
         font-size: 13px;
+        font-weight: 500;
         cursor: pointer;
+        transition: all 0.16s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
       }
-      .filters button.active {
+
+      .filters button:hover {
         color: var(--text);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .filters button.active {
+        background: var(--accent-soft);
+        color: #fff;
         border-color: var(--accent);
       }
-      main {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 16px 32px 64px;
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        gap: 16px;
+
+      .filters button .count {
+        font-size: 11px;
+        opacity: 0.75;
       }
-      a.card {
+
+      .search-wrap {
+        position: relative;
+        min-width: 240px;
+        flex: 0 1 300px;
+      }
+
+      .search-wrap svg {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 15px;
+        height: 15px;
+        color: var(--muted);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        padding: 9px 14px 9px 36px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--bg-elevated);
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        outline: none;
+        transition: border-color 0.16s ease;
+      }
+
+      .search-input::placeholder {
+        color: var(--muted);
+      }
+
+      .search-input:focus {
+        border-color: var(--accent);
+      }
+
+      /* Card Grid */
+      main#grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+        gap: 20px;
+      }
+
+      .card {
+        position: relative;
         display: flex;
         flex-direction: column;
-        gap: 6px;
         background: var(--card);
         border: 1px solid var(--line);
-        border-radius: 12px;
-        padding: 18px;
+        border-radius: var(--radius);
+        overflow: hidden;
         color: inherit;
         text-decoration: none;
-        transition: border-color 0.15s, transform 0.15s;
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.2s ease,
+          background 0.2s ease;
       }
-      a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
-      a.card .name { font-weight: 600; font-size: 16px; }
-      a.card .folder { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--accent); }
-      a.card .desc { color: var(--muted); font-size: 13px; line-height: 1.45; }
-      a.card .tag {
-        margin-top: auto;
-        align-self: flex-start;
+
+      .card:hover {
+        transform: translateY(-4px);
+        background: var(--card-hover);
+        border-color: var(--line-strong);
+        box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.7);
+      }
+
+      .card-visual {
+        position: relative;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .card-visual::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(19, 22, 34, 0.65), transparent 55%);
+        pointer-events: none;
+      }
+
+      .card-visual::after {
+        z-index: 2;
+      }
+
+      .card-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center top;
+        z-index: 1;
+        transition: transform 0.35s ease, opacity 0.25s ease;
+      }
+
+      .card:hover .card-media {
+        transform: scale(1.04);
+      }
+
+      .card-video {
+        opacity: 0;
+        background: #000;
+        transition: opacity 0.18s ease;
+      }
+
+      .card.is-playing .card-video {
+        opacity: 1;
+      }
+
+      .card-live {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        overflow: hidden;
+        background: #000;
+        opacity: 0;
+        transition: opacity 0.22s ease;
+        pointer-events: none;
+      }
+
+      .card.is-playing .card-live.ready {
+        opacity: 1;
+      }
+
+      .card-live-frame {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1280px;
+        height: 800px;
+        border: 0;
+        transform-origin: top left;
+        pointer-events: none;
+      }
+
+      .card-play-badge {
+        position: absolute;
+        left: 12px;
+        bottom: 10px;
+        z-index: 3;
+        padding: 3px 9px;
+        border-radius: 999px;
         font-size: 11px;
+        font-weight: 600;
+        background: rgba(7, 8, 13, 0.72);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #eef0f6;
+        transition: background 0.2s ease, color 0.2s ease;
+      }
+
+      .card.is-playing .card-play-badge {
+        background: rgba(122, 162, 255, 0.9);
+        border-color: transparent;
+        color: #07080d;
+      }
+
+      .card-visual .card-open-pill {
+        z-index: 4;
+      }
+
+      /* Screenshots already have their own UI; hide the Launch pill over them */
+      .card-visual:has(.card-media) .card-open-pill {
+        display: none;
+      }
+
+      .card-icon {
+        position: relative;
+        z-index: 1;
+        font-size: 40px;
+        filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.45));
+        transition: transform 0.25s ease;
+      }
+
+      .card:hover .card-icon {
+        transform: scale(1.12);
+      }
+
+      .card-open-pill {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        z-index: 2;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 600;
+        background: rgba(7, 8, 13, 0.62);
+        backdrop-filter: blur(8px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: #fff;
+        opacity: 0.85;
+        transition: opacity 0.18s ease, background 0.18s ease;
+      }
+
+      .card:hover .card-open-pill {
+        opacity: 1;
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #07080d;
+      }
+
+      .card-body {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 18px 18px 16px;
+        flex: 1;
+      }
+
+      .card-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .folder {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11.5px;
+        color: var(--accent);
+      }
+
+      .tag {
+        font-size: 10.5px;
+        font-weight: 600;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         color: var(--muted);
         border: 1px solid var(--line);
-        border-radius: 4px;
-        padding: 2px 6px;
+        border-radius: 999px;
+        padding: 2px 8px;
+        white-space: nowrap;
       }
-      a.card.warn .tag { color: #ffb86b; border-color: #5a4220; }
-      [hidden] { display: none !important; }
+
+      .card.warn .tag {
+        color: var(--warn);
+        background: var(--warn-bg);
+        border-color: rgba(255, 184, 107, 0.3);
+      }
+
+      .name {
+        font-size: 17px;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+
+      .desc {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      .card-actions {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        border-top: 1px solid rgba(255, 255, 255, 0.05);
+      }
+
+      .card-action-link {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--text);
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .card-ext-btn {
+        background: transparent;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        border-radius: 8px;
+        padding: 4px 9px;
+        font: inherit;
+        font-size: 11.5px;
+        text-decoration: none;
+        transition: all 0.15s ease;
+      }
+
+      .card-ext-btn:hover {
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 64px 20px;
+        color: var(--muted);
+        border: 1px dashed var(--line);
+        border-radius: var(--radius);
+      }
+
+      /* Fullscreen Asset Viewer Modal */
+      .viewer {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: flex;
+        flex-direction: column;
+        background: #05060a;
+        opacity: 0;
+        transform: scale(0.985);
+        pointer-events: none;
+        transition: opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .viewer.open {
+        opacity: 1;
+        transform: scale(1);
+        pointer-events: auto;
+      }
+
+      .viewer-bar {
+        height: 54px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 16px;
+        background: rgba(13, 15, 24, 0.94);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .viewer-left,
+      .viewer-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .viewer-title-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .viewer-title {
+        font-weight: 600;
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .viewer-tag {
+        font-size: 11px;
+        color: var(--accent);
+        background: var(--accent-soft);
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+      }
+
+      .vbtn {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 8px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.04);
+        color: var(--text);
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 500;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.15s ease;
+        white-space: nowrap;
+      }
+
+      .vbtn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.22);
+      }
+
+      .vbtn.primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #07080d;
+      }
+
+      .vbtn.primary:hover {
+        filter: brightness(1.08);
+      }
+
+      .viewer-stage {
+        position: relative;
+        flex: 1;
+        background: #000;
+      }
+
+      .viewer-frame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+        background: #05060a;
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .viewer-frame.loaded {
+        opacity: 1;
+      }
+
+      .viewer-notice {
+        position: absolute;
+        inset: 0;
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 32px;
+        background: radial-gradient(circle at center, #141827 0%, #07080d 75%);
+        gap: 14px;
+      }
+
+      .viewer-notice.visible {
+        display: flex;
+      }
+
+      .viewer-notice h2 {
+        margin: 0;
+        font-size: 22px;
+      }
+
+      .viewer-notice p {
+        margin: 0;
+        max-width: 480px;
+        color: var(--muted);
+        line-height: 1.55;
+        font-size: 14px;
+      }
+
+      .viewer-notice pre {
+        margin: 4px 0 0;
+        padding: 12px 16px;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.45);
+        border: 1px solid var(--line);
+        color: #cfe0ff;
+        font-size: 12.5px;
+        text-align: left;
+      }
+
+      [hidden] {
+        display: none !important;
+      }
+
+      @media (max-width: 680px) {
+        .shell {
+          padding: 24px 16px 56px;
+        }
+        .viewer-tag,
+        .hide-sm {
+          display: none;
+        }
+      }
     </style>
   </head>
   <body>
-    <header>
-      <h1>3D Assets</h1>
-      <p>Open any card to view that asset. Each folder is self-contained — copy it into your site as-is.</p>
-      <div class="filters">
-        <button class="active" data-filter="all">All</button>
-        <button data-filter="webgl">WebGL / 3D</button>
-        <button data-filter="video">Video / Film</button>
-        <button data-filter="site">Landing pages</button>
-      </div>
-    </header>
+    <div class="bg-glow"></div>
 
-    <main id="grid">
-      <a class="card" data-cat="webgl" href="./black-hole/index.html">
-        <span class="folder">black-hole/</span>
-        <span class="name">Black Hole</span>
-        <span class="desc">Interactive 3D singularity with accretion disc, Doppler beaming and screen-space lensing.</span>
-        <span class="tag">Three.js</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./my-room-in-3d/index.html">
-        <span class="folder">my-room-in-3d/</span>
-        <span class="name">My Room in 3D</span>
-        <span class="desc">Isometric room diorama with lamps, a spinning chair and switchable monitor modes.</span>
-        <span class="tag">Three.js</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./organic-sphere/index.html">
-        <span class="folder">organic-sphere/</span>
-        <span class="name">Organic Sphere</span>
-        <span class="desc">Noise-displaced sphere with Fresnel rim, two coloured lights and bloom.</span>
-        <span class="tag">Three.js · GLSL</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./attractors-particles/index.html">
-        <span class="folder">attractors-particles/</span>
-        <span class="name">Attractors Particles</span>
-        <span class="desc">GPU compute simulation of 262,144 particles pulled around three attractors.</span>
-        <span class="tag">Three.js · GPGPU</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./webgl-fluid/index.html">
-        <span class="folder">webgl-fluid/</span>
-        <span class="name">WebGL Fluid</span>
-        <span class="desc">Real-time Navier-Stokes fluid solver with vorticity and bloom. Pure WebGL2, no libraries.</span>
-        <span class="tag">WebGL2</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./ocean-shader/index.html">
-        <span class="folder">ocean-shader/</span>
-        <span class="name">Ocean Shader</span>
-        <span class="desc">Sky, planar reflections and animated waves.</span>
-        <span class="tag">Three.js</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./gpgpu-birds/index.html">
-        <span class="folder">gpgpu-birds/</span>
-        <span class="name">GPGPU Birds</span>
-        <span class="desc">1,024 boids flocking on the GPU, with themes and a scatter button.</span>
-        <span class="tag">Three.js · GPGPU</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./aviator-flight/index.html">
-        <span class="folder">aviator-flight/</span>
-        <span class="name">Aviator Flight</span>
-        <span class="desc">Low-poly plane flying over islands. Steer with the mouse. Pure Three.js code.</span>
-        <span class="tag">Three.js</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./bruno-drive/index.html">
-        <span class="folder">bruno-drive/</span>
-        <span class="name">Bruno's Drive</span>
-        <span class="desc">Drive a truck around a park at sunset. WASD or arrows to drive. Homage to bruno-simon.com.</span>
-        <span class="tag">Three.js</span>
-      </a>
-      <a class="card" data-cat="webgl" href="./orbit-fluid/index.html">
-        <span class="folder">orbit-fluid/</span>
-        <span class="name">Orbit Fluid</span>
-        <span class="desc">Orbit intro with a planet limb, fluid clouds and atmosphere glow. Scroll to descend.</span>
-        <span class="tag">Three.js</span>
-      </a>
-      <a class="card warn" data-cat="webgl" href="./solar-orrery/index.html">
-        <span class="folder">solar-orrery/</span>
-        <span class="name">Solar Orrery</span>
-        <span class="desc">Solar system model. Its main.js file is missing, so the scene will not run yet.</span>
-        <span class="tag">Incomplete</span>
-      </a>
-      <a class="card" data-cat="video" href="./filmora/index.html">
-        <span class="folder">filmora/</span>
-        <span class="name">Filmora</span>
-        <span class="desc">Keyframe, tracking, speed, split screen, effects and mask. Six full-screen sections.</span>
-        <span class="tag">Scroll film</span>
-      </a>
-      <a class="card" data-cat="video" href="./filmora-edit/index.html">
-        <span class="folder">filmora-edit/</span>
-        <span class="name">Filmora Edit</span>
-        <span class="desc">Edit, audio, colour, effects and creativity in one full-screen film.</span>
-        <span class="tag">Scroll film</span>
-      </a>
-      <a class="card" data-cat="video" href="./cementing-a-nation/index.html">
-        <span class="folder">cementing-a-nation/</span>
-        <span class="name">Cementing a Nation</span>
-        <span class="desc">Cinematic film site with the Dalmia logo and finale. Includes serve.py.</span>
-        <span class="tag">Film</span>
-      </a>
-      <a class="card" data-cat="video" href="./space-pollution/index.html">
-        <span class="folder">space-pollution/</span>
-        <span class="name">NASA Making-Of</span>
-        <span class="desc">Smart Earth Protection. Cinematic look at Earth and the debris around it.</span>
-        <span class="tag">Film</span>
-      </a>
-      <a class="card" data-cat="video" href="./websline/index.html">
-        <span class="folder">websline/</span>
-        <span class="name">Websline</span>
-        <span class="desc">Connects the hotel, its systems and its marketing. Video hero.</span>
-        <span class="tag">Film</span>
-      </a>
-      <a class="card" data-cat="site" href="./apiant/index.html">
-        <span class="folder">apiant/</span>
-        <span class="name">APIANT</span>
-        <span class="desc">Landing page: tell your AI agent to build the integration. Video hero.</span>
-        <span class="tag">Landing page</span>
-      </a>
-      <a class="card" data-cat="site" href="./aashish-ride/index.html">
-        <span class="folder">aashish-ride/</span>
-        <span class="name">Aashish Pandey</span>
-        <span class="desc">Portfolio for a project manager and Shopify developer.</span>
-        <span class="tag">Portfolio</span>
-      </a>
-      <a class="card" data-cat="site" href="./robin-capital/index.html">
-        <span class="folder">robin-capital/</span>
-        <span class="name">Robin Capital</span>
-        <span class="desc">"In founders we trust." Animated bird, feather and wordmark.</span>
-        <span class="tag">Landing page</span>
-      </a>
-      <a class="card" data-cat="site" href="./bruno-folio-2025/readme.md">
-        <span class="folder">bruno-folio-2025/</span>
-        <span class="name">Folio 2025</span>
-        <span class="desc">Vite + Three.js portfolio game. Needs npm install and npm run dev — see its readme.</span>
-        <span class="tag">Vite project</span>
-      </a>
-    </main>
+    <div class="shell">
+      <header>
+        <div class="hero-row">
+          <div class="title-block">
+            <h1>3D Assets Showcase</h1>
+            <p>
+              All interactive 3D scenes, WebGL shaders, scroll films and landing pages in one place.
+              Click any card to launch it right here, or share a direct link.
+            </p>
+          </div>
+          <div class="stats-pill">
+            <strong id="visibleCount">0</strong> of <strong id="totalCount">0</strong> assets
+          </div>
+        </div>
+
+        <div class="controls-bar">
+          <div class="filters" id="filters">
+            <button class="active" data-filter="all">All <span class="count" data-count="all"></span></button>
+            <button data-filter="webgl">WebGL / 3D <span class="count" data-count="webgl"></span></button>
+            <button data-filter="video">Video / Film <span class="count" data-count="video"></span></button>
+            <button data-filter="site">Landing Pages <span class="count" data-count="site"></span></button>
+          </div>
+
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="Search assets, tech, folders..."
+              autocomplete="off"
+            />
+          </div>
+        </div>
+      </header>
+
+      <main id="grid"></main>
+    </div>
+
+    <!-- Fullscreen Interactive Viewer -->
+    <div class="viewer" id="viewer" aria-hidden="true">
+      <div class="viewer-bar">
+        <div class="viewer-left">
+          <button class="vbtn" id="closeViewer" title="Back to all cards (Esc)">← All Assets</button>
+          <div class="viewer-title-group">
+            <span class="viewer-title" id="viewerTitle">Asset</span>
+            <span class="viewer-tag" id="viewerTag">Three.js</span>
+          </div>
+        </div>
+
+        <div class="viewer-right">
+          <button class="vbtn" id="prevAsset" title="Previous asset (←)">← <span class="hide-sm">Prev</span></button>
+          <button class="vbtn" id="nextAsset" title="Next asset (→)"><span class="hide-sm">Next</span> →</button>
+          <button class="vbtn" id="copyLinkBtn" title="Copy direct link">Copy Link</button>
+          <a class="vbtn primary" id="openNewTab" href="#" target="_blank" rel="noopener">Open Full ↗</a>
+        </div>
+      </div>
+
+      <div class="viewer-stage">
+        <iframe id="viewerFrame" class="viewer-frame" allow="fullscreen; autoplay; xr-spatial-tracking"></iframe>
+        <div id="viewerNotice" class="viewer-notice">
+          <h2 id="noticeTitle"></h2>
+          <p id="noticeDesc"></p>
+          <pre id="noticeCode" hidden></pre>
+          <a id="noticeLink" class="vbtn primary" href="#" target="_blank" rel="noopener">Open Folder File ↗</a>
+        </div>
+      </div>
+    </div>
 
     <script>
-      const buttons = document.querySelectorAll(".filters button");
-      const cards = document.querySelectorAll("#grid .card");
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          buttons.forEach((b) => b.classList.toggle("active", b === btn));
-          const f = btn.dataset.filter;
-          cards.forEach((c) => {
-            c.hidden = f !== "all" && c.dataset.cat !== f;
+      // Card visuals: real screenshots from /thumbnails + instant looping MP4 previews on hover.
+      const MEDIA = {
+        "black-hole": { thumb: "./thumbnails/black-hole.jpg", video: "./thumbnails/previews/black-hole.mp4" },
+        "my-room-in-3d": { thumb: "./thumbnails/my-room-in-3d.jpg", video: "./thumbnails/previews/my-room-in-3d.mp4" },
+        "organic-sphere": { thumb: "./thumbnails/organic-sphere.jpg", video: "./thumbnails/previews/organic-sphere.mp4" },
+        "attractors-particles": { thumb: "./thumbnails/attractors-particles.jpg", video: "./thumbnails/previews/attractors-particles.mp4" },
+        "webgl-fluid": { thumb: "./thumbnails/webgl-fluid.jpg", video: "./thumbnails/previews/webgl-fluid.mp4" },
+        "ocean-shader": { thumb: "./thumbnails/ocean-shader.jpg", video: "./thumbnails/previews/ocean-shader.mp4" },
+        "gpgpu-birds": { thumb: "./thumbnails/gpgpu-birds.jpg", video: "./thumbnails/previews/gpgpu-birds.mp4" },
+        "aviator-flight": { thumb: "./thumbnails/aviator-flight.jpg", video: "./thumbnails/previews/aviator-flight.mp4" },
+        "orbit-fluid": { thumb: "./thumbnails/orbit-fluid.jpg", video: "./thumbnails/previews/orbit-fluid.mp4" },
+        "solar-orrery": { thumb: "./thumbnails/solar-orrery.jpg", video: "./thumbnails/previews/solar-orrery.mp4" },
+        "aashish-ride": { thumb: "./thumbnails/aashish-ride.jpg", video: "./thumbnails/previews/aashish-ride.mp4" },
+        "bruno-drive": { thumb: "./bruno-drive/ref-share.png", video: "./thumbnails/previews/bruno-drive.mp4" },
+        "bruno-folio-2025": { thumb: "./thumbnails/bruno-folio-2025.jpg" },
+        "robin-capital": { thumb: "./thumbnails/robin-capital.jpg", video: "./thumbnails/previews/robin-capital.mp4" },
+        "filmora": { thumb: "./filmora/poster.jpg", video: "./filmora/filmora-film.mp4" },
+        "filmora-edit": { thumb: "./filmora-edit/poster.jpg", video: "./filmora-edit/filmora-film.mp4" },
+        "cementing-a-nation": { thumb: "./cementing-a-nation/film-poster.webp", video: "./cementing-a-nation/cementing-a-nation-v3-720p.mp4" },
+        "space-pollution": { thumb: "./space-pollution/poster.jpg", video: "./space-pollution/space-film.mp4" },
+        "websline": { thumb: "./websline/poster.jpg", video: "./websline/websline-film.mp4" },
+        "apiant": { thumb: "./apiant/poster.jpg", video: "./apiant/apiant-film.mp4" },
+      };
+
+      const ASSETS = [
+        {
+          id: "black-hole",
+          folder: "black-hole/",
+          href: "./black-hole/index.html",
+          name: "Black Hole",
+          desc: "Interactive 3D singularity with accretion disc, Doppler beaming and screen-space lensing.",
+          cat: "webgl",
+          tag: "Three.js",
+          icon: "🕳️",
+          gradient: "linear-gradient(135deg, #120b24 0%, #3b1d5e 48%, #f97316 100%)",
+        },
+        {
+          id: "my-room-in-3d",
+          folder: "my-room-in-3d/",
+          href: "./my-room-in-3d/index.html",
+          name: "My Room in 3D",
+          desc: "Isometric room diorama with lamps, a spinning chair and switchable monitor modes.",
+          cat: "webgl",
+          tag: "Three.js",
+          icon: "🛋️",
+          gradient: "linear-gradient(135deg, #1b2238 0%, #3a4f7a 55%, #f59e0b 100%)",
+        },
+        {
+          id: "organic-sphere",
+          folder: "organic-sphere/",
+          href: "./organic-sphere/index.html",
+          name: "Organic Sphere",
+          desc: "Noise-displaced sphere with Fresnel rim, two coloured lights and bloom.",
+          cat: "webgl",
+          tag: "Three.js · GLSL",
+          icon: "🔮",
+          gradient: "linear-gradient(135deg, #1d1033 0%, #6d28d9 52%, #ec4899 100%)",
+        },
+        {
+          id: "attractors-particles",
+          folder: "attractors-particles/",
+          href: "./attractors-particles/index.html",
+          name: "Attractors Particles",
+          desc: "GPU compute simulation of 262,144 particles pulled around three attractors.",
+          cat: "webgl",
+          tag: "Three.js · GPGPU",
+          icon: "✨",
+          gradient: "linear-gradient(135deg, #0b132b 0%, #1d4ed8 55%, #38bdf8 100%)",
+        },
+        {
+          id: "webgl-fluid",
+          folder: "webgl-fluid/",
+          href: "./webgl-fluid/index.html",
+          name: "WebGL Fluid",
+          desc: "Real-time Navier-Stokes fluid solver with vorticity and bloom. Pure WebGL2, no libraries.",
+          cat: "webgl",
+          tag: "WebGL2",
+          icon: "🌊",
+          gradient: "linear-gradient(135deg, #091e2c 0%, #0f766e 50%, #a855f7 100%)",
+        },
+        {
+          id: "ocean-shader",
+          folder: "ocean-shader/",
+          href: "./ocean-shader/index.html",
+          name: "Ocean Shader",
+          desc: "Sky, planar reflections and animated waves rendered in real time.",
+          cat: "webgl",
+          tag: "Three.js",
+          icon: "🌅",
+          gradient: "linear-gradient(135deg, #0c2340 0%, #0284c7 55%, #fb923c 100%)",
+        },
+        {
+          id: "gpgpu-birds",
+          folder: "gpgpu-birds/",
+          href: "./gpgpu-birds/index.html",
+          name: "GPGPU Birds",
+          desc: "1,024 boids flocking on the GPU, with themes and a scatter button.",
+          cat: "webgl",
+          tag: "Three.js · GPGPU",
+          icon: "🕊️",
+          gradient: "linear-gradient(135deg, #162447 0%, #1f4068 55%, #64dfdf 100%)",
+        },
+        {
+          id: "aviator-flight",
+          folder: "aviator-flight/",
+          href: "./aviator-flight/index.html",
+          name: "Aviator Flight",
+          desc: "Low-poly plane flying over islands. Steer with the mouse. Pure Three.js code.",
+          cat: "webgl",
+          tag: "Three.js",
+          icon: "✈️",
+          gradient: "linear-gradient(135deg, #2d1b4e 0%, #c05621 55%, #f6ad55 100%)",
+        },
+        {
+          id: "bruno-drive",
+          folder: "bruno-drive/",
+          href: "./bruno-drive/index.html",
+          name: "Bruno's Drive",
+          desc: "Drive a truck around a park at sunset. WASD or arrows to drive.",
+          cat: "webgl",
+          tag: "Three.js",
+          icon: "🛻",
+          gradient: "linear-gradient(135deg, #3b1d2e 0%, #b45309 55%, #fbbf24 100%)",
+        },
+        {
+          id: "orbit-fluid",
+          folder: "orbit-fluid/",
+          href: "./orbit-fluid/index.html",
+          name: "Orbit Fluid",
+          desc: "Orbit intro with a planet limb, fluid clouds and atmosphere glow. Scroll to descend.",
+          cat: "webgl",
+          tag: "Three.js",
+          icon: "🪐",
+          gradient: "linear-gradient(135deg, #070b1a 0%, #1e3a8a 55%, #60a5fa 100%)",
+        },
+        {
+          id: "solar-orrery",
+          folder: "solar-orrery/",
+          href: "./solar-orrery/index.html",
+          name: "Solar Orrery",
+          desc: "Interactive 3D solar system with all eight planets. Click any body to fly to it.",
+          cat: "webgl",
+          tag: "Three.js",
+          icon: "☀️",
+          gradient: "linear-gradient(135deg, #1f1712 0%, #78350f 55%, #d97706 100%)",
+        },
+        {
+          id: "filmora",
+          folder: "filmora/",
+          href: "./filmora/index.html",
+          name: "Filmora",
+          desc: "Keyframe, tracking, speed, split screen, effects and mask. Six full-screen sections.",
+          cat: "video",
+          tag: "Scroll Film",
+          icon: "🎬",
+          gradient: "linear-gradient(135deg, #0b1f2a 0%, #0d9488 55%, #2dd4bf 100%)",
+        },
+        {
+          id: "filmora-edit",
+          folder: "filmora-edit/",
+          href: "./filmora-edit/index.html",
+          name: "Filmora Edit",
+          desc: "Edit, audio, colour, effects and creativity in one full-screen film.",
+          cat: "video",
+          tag: "Scroll Film",
+          icon: "🎞️",
+          gradient: "linear-gradient(135deg, #141b2d 0%, #2563eb 55%, #22d3ee 100%)",
+        },
+        {
+          id: "cementing-a-nation",
+          folder: "cementing-a-nation/",
+          href: "./cementing-a-nation/index.html",
+          name: "Cementing a Nation",
+          desc: "Cinematic film site with the Dalmia logo and finale.",
+          cat: "video",
+          tag: "Film",
+          icon: "🏛️",
+          gradient: "linear-gradient(135deg, #1c1917 0%, #57534e 55%, #eab308 100%)",
+        },
+        {
+          id: "space-pollution",
+          folder: "space-pollution/",
+          href: "./space-pollution/index.html",
+          name: "NASA Making-Of",
+          desc: "Smart Earth Protection. Cinematic look at Earth and the debris around it.",
+          cat: "video",
+          tag: "Film",
+          icon: "🛰️",
+          gradient: "linear-gradient(135deg, #090d16 0%, #1d4ed8 55%, #93c5fd 100%)",
+        },
+        {
+          id: "websline",
+          folder: "websline/",
+          href: "./websline/index.html",
+          name: "Websline",
+          desc: "Connects the hotel, its systems and its marketing. Video hero.",
+          cat: "video",
+          tag: "Film",
+          icon: "🏨",
+          gradient: "linear-gradient(135deg, #17153b 0%, #4338ca 55%, #818cf8 100%)",
+        },
+        {
+          id: "apiant",
+          folder: "apiant/",
+          href: "./apiant/index.html",
+          name: "APIANT",
+          desc: "Landing page: tell your AI agent to build the integration. Video hero.",
+          cat: "site",
+          tag: "Landing Page",
+          icon: "⚡",
+          gradient: "linear-gradient(135deg, #0f172a 0%, #0369a1 55%, #38bdf8 100%)",
+        },
+        {
+          id: "aashish-ride",
+          folder: "aashish-ride/",
+          href: "./aashish-ride/index.html",
+          name: "Aashish Pandey",
+          desc: "Portfolio for a project manager and Shopify developer.",
+          cat: "site",
+          tag: "Portfolio",
+          icon: "🚀",
+          gradient: "linear-gradient(135deg, #18181b 0%, #4f46e5 55%, #a78bfa 100%)",
+        },
+        {
+          id: "robin-capital",
+          folder: "robin-capital/",
+          href: "./robin-capital/index.html",
+          name: "Robin Capital",
+          desc: "\"In founders we trust.\" Animated bird, feather and wordmark.",
+          cat: "site",
+          tag: "Landing Page",
+          icon: "🪶",
+          gradient: "linear-gradient(135deg, #11241c 0%, #15803d 55%, #4ade80 100%)",
+        },
+        {
+          id: "bruno-folio-2025",
+          folder: "bruno-folio-2025/",
+          href: "./bruno-folio-2025/dist/index.html",
+          name: "Folio 2025",
+          desc: "Interactive 3D portfolio game built with Three.js & Rapier physics.",
+          cat: "site",
+          tag: "Three.js · Game",
+          icon: "🎮",
+          gradient: "linear-gradient(135deg, #1e1b4b 0%, #7c3aed 55%, #f472b6 100%)",
+        },
+      ];
+
+      const grid = document.getElementById("grid");
+      const filterButtons = document.querySelectorAll("#filters button");
+      const searchInput = document.getElementById("searchInput");
+      const visibleCountEl = document.getElementById("visibleCount");
+      const totalCountEl = document.getElementById("totalCount");
+
+      const viewer = document.getElementById("viewer");
+      const viewerFrame = document.getElementById("viewerFrame");
+      const viewerTitle = document.getElementById("viewerTitle");
+      const viewerTag = document.getElementById("viewerTag");
+      const openNewTab = document.getElementById("openNewTab");
+      const copyLinkBtn = document.getElementById("copyLinkBtn");
+      const closeViewerBtn = document.getElementById("closeViewer");
+      const prevAssetBtn = document.getElementById("prevAsset");
+      const nextAssetBtn = document.getElementById("nextAsset");
+
+      const viewerNotice = document.getElementById("viewerNotice");
+      const noticeTitle = document.getElementById("noticeTitle");
+      const noticeDesc = document.getElementById("noticeDesc");
+      const noticeCode = document.getElementById("noticeCode");
+      const noticeLink = document.getElementById("noticeLink");
+
+      let activeFilter = "all";
+      let searchQuery = "";
+      let currentAssetId = null;
+
+      function updateCounts() {
+        totalCountEl.textContent = ASSETS.length;
+        const counts = { all: ASSETS.length, webgl: 0, video: 0, site: 0 };
+        ASSETS.forEach((a) => {
+          if (counts[a.cat] !== undefined) counts[a.cat]++;
+        });
+        document.querySelectorAll("[data-count]").forEach((el) => {
+          const key = el.dataset.count;
+          el.textContent = `(${counts[key] ?? 0})`;
+        });
+      }
+
+      function getFilteredAssets() {
+        const q = searchQuery.trim().toLowerCase();
+        return ASSETS.filter((asset) => {
+          const matchesCat = activeFilter === "all" || asset.cat === activeFilter;
+          const matchesQuery =
+            !q ||
+            asset.name.toLowerCase().includes(q) ||
+            asset.desc.toLowerCase().includes(q) ||
+            asset.folder.toLowerCase().includes(q) ||
+            asset.tag.toLowerCase().includes(q);
+          return matchesCat && matchesQuery;
+        });
+      }
+
+      function visualMarkup(asset) {
+        const m = MEDIA[asset.id];
+        if (!m) {
+          return `<span class="card-icon" aria-hidden="true">${asset.icon}</span>`;
+        }
+        if (m.video) {
+          return `
+              <img class="card-media" src="${m.thumb}" alt="" loading="lazy" />
+              <video class="card-media card-video" src="${m.video}" muted loop playsinline preload="auto"></video>
+              <span class="card-play-badge">▶ Hover to play</span>`;
+        }
+        // Everything else with a live page runs the real site in a preview on hover.
+        if (asset.id === "bruno-folio-2025" || asset.id === "solar-orrery") {
+          return `<img class="card-media" src="${m.thumb}" alt="" loading="lazy" />`;
+        }
+        return `
+              <img class="card-media" src="${m.thumb}" alt="" loading="lazy" />
+              <div class="card-live"></div>
+              <span class="card-play-badge">▶ Hover for live preview</span>`;
+      }
+
+      function renderCards() {
+        const list = getFilteredAssets();
+        visibleCountEl.textContent = list.length;
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty-state">No assets match "<strong>${escapeHtml(
+            searchQuery
+          )}</strong>". Try clearing the search or switching category.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list
+          .map(
+            (asset) => `
+          <article class="card${asset.warn ? " warn" : ""}" data-id="${asset.id}" data-href="${asset.href}" tabindex="0" role="button" aria-label="Open ${escapeHtml(asset.name)}">
+            <div class="card-visual" style="background: ${asset.gradient}">
+              <span class="card-open-pill">Launch ↗</span>
+              ${visualMarkup(asset)}
+            </div>
+            <div class="card-body">
+              <div class="card-meta">
+                <span class="folder">${asset.folder}</span>
+                <span class="tag">${asset.tag}</span>
+              </div>
+              <div class="name">${escapeHtml(asset.name)}</div>
+              <p class="desc">${escapeHtml(asset.desc)}</p>
+              <div class="card-actions">
+                <span class="card-action-link">Open in viewer →</span>
+                <a
+                  class="card-ext-btn"
+                  href="${asset.href}"
+                  target="_blank"
+                  rel="noopener"
+                  onclick="event.stopPropagation()"
+                >New tab ↗</a>
+              </div>
+            </div>
+          </article>
+        `
+          )
+          .join("");
+
+        let activePreviewCard = null;
+
+        function clearActivePreview() {
+          if (!activePreviewCard) return;
+          const live = activePreviewCard.querySelector(".card-live");
+          const badge = activePreviewCard.querySelector(".card-play-badge");
+          activePreviewCard.classList.remove("is-playing");
+          if (badge) badge.textContent = "▶ Hover for live preview";
+          if (live) {
+            live.classList.remove("ready");
+            live.innerHTML = "";
+          }
+          activePreviewCard = null;
+        }
+        window._clearActivePreview = clearActivePreview;
+
+        grid.querySelectorAll(".card").forEach((card) => {
+          const video = card.querySelector("video.card-video");
+          const live = card.querySelector(".card-live");
+          const badge = card.querySelector(".card-play-badge");
+          const setBadge = (text) => {
+            if (badge) badge.textContent = text;
+          };
+
+          if (video) {
+            card.addEventListener("mouseenter", () => {
+              card.classList.add("is-playing");
+              setBadge("● Playing");
+              video.play().catch(() => {});
+            });
+            card.addEventListener("mouseleave", () => {
+              card.classList.remove("is-playing");
+              setBadge("▶ Hover to play");
+              video.pause();
+              video.currentTime = 0;
+            });
+          }
+
+          if (live) {
+            card.addEventListener("mouseenter", () => {
+              if (activePreviewCard && activePreviewCard !== card) {
+                clearActivePreview();
+              }
+              activePreviewCard = card;
+              card.classList.add("is-playing");
+              setBadge("● Live preview");
+              if (live.querySelector("iframe")) return;
+
+              const w = live.clientWidth || 320;
+              const h = live.clientHeight || 220;
+              const scale = Math.max(w / 1280, h / 800);
+              const frame = document.createElement("iframe");
+              frame.className = "card-live-frame";
+              frame.tabIndex = -1;
+              frame.src = card.dataset.href;
+              frame.style.transform = `scale(${scale})`;
+              frame.addEventListener("load", () => {
+                if (activePreviewCard === card) live.classList.add("ready");
+              });
+              live.appendChild(frame);
+            });
+            card.addEventListener("mouseleave", () => {
+              if (activePreviewCard === card) clearActivePreview();
+            });
+          }
+
+          card.addEventListener("click", () => openAsset(card.dataset.id));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              openAsset(card.dataset.id);
+            }
           });
         });
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      viewerFrame.addEventListener("load", () => {
+        if (currentAssetId) viewerFrame.classList.add("loaded");
       });
+
+      function openAsset(id, pushHash = true) {
+        const asset = ASSETS.find((a) => a.id === id);
+        if (!asset) return;
+
+        // Free GPU immediately from any card hover preview
+        if (window._clearActivePreview) window._clearActivePreview();
+
+        currentAssetId = asset.id;
+        viewerTitle.textContent = asset.name;
+        viewerTag.textContent = asset.tag;
+        openNewTab.href = asset.href;
+        viewerFrame.classList.remove("loaded");
+
+        if (asset.notice) {
+          viewerFrame.src = "about:blank";
+          noticeTitle.textContent = asset.notice.title;
+          noticeDesc.textContent = asset.notice.desc;
+          noticeCode.textContent = asset.notice.code || "";
+          noticeCode.hidden = !asset.notice.code;
+          noticeLink.href = asset.href;
+          viewerNotice.classList.add("visible");
+        } else {
+          viewerNotice.classList.remove("visible");
+          viewerFrame.src = asset.href;
+        }
+
+        viewer.classList.add("open");
+        viewer.setAttribute("aria-hidden", "false");
+        document.body.classList.add("viewer-open");
+
+        if (pushHash && location.hash !== `#${asset.id}`) {
+          history.pushState(null, "", `#${asset.id}`);
+        }
+      }
+
+      function closeViewer(pushHash = true) {
+        currentAssetId = null;
+        viewer.classList.remove("open");
+        viewer.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("viewer-open");
+        viewerFrame.src = "about:blank";
+        viewerNotice.classList.remove("visible");
+
+        if (pushHash && location.hash) {
+          history.pushState(null, "", location.pathname + location.search);
+        }
+      }
+
+      function stepAsset(delta) {
+        if (!currentAssetId) return;
+        const list = getFilteredAssets();
+        const pool = list.some((a) => a.id === currentAssetId) ? list : ASSETS;
+        const idx = pool.findIndex((a) => a.id === currentAssetId);
+        if (idx === -1) return;
+        const next = pool[(idx + delta + pool.length) % pool.length];
+        openAsset(next.id);
+      }
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          filterButtons.forEach((b) => b.classList.toggle("active", b === btn));
+          activeFilter = btn.dataset.filter;
+          renderCards();
+        });
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value;
+        renderCards();
+      });
+
+      closeViewerBtn.addEventListener("click", () => closeViewer());
+      prevAssetBtn.addEventListener("click", () => stepAsset(-1));
+      nextAssetBtn.addEventListener("click", () => stepAsset(1));
+
+      copyLinkBtn.addEventListener("click", async () => {
+        const url = location.href;
+        try {
+          await navigator.clipboard.writeText(url);
+          copyLinkBtn.textContent = "Copied ✓";
+          setTimeout(() => (copyLinkBtn.textContent = "Copy Link"), 1500);
+        } catch {
+          prompt("Copy this link:", url);
+        }
+      });
+
+      window.addEventListener("keydown", (e) => {
+        if (!currentAssetId) return;
+        if (e.key === "Escape") closeViewer();
+        if (e.key === "ArrowLeft") stepAsset(-1);
+        if (e.key === "ArrowRight") stepAsset(1);
+      });
+
+      window.addEventListener("hashchange", () => {
+        const id = location.hash.replace(/^#/, "");
+        if (id && ASSETS.some((a) => a.id === id)) {
+          openAsset(id, false);
+        } else if (currentAssetId) {
+          closeViewer(false);
+        }
+      });
+
+      updateCounts();
+      renderCards();
+
+      // Open asset directly if URL already has a hash (e.g. #black-hole)
+      const initialId = location.hash.replace(/^#/, "");
+      if (initialId && ASSETS.some((a) => a.id === initialId)) {
+        openAsset(initialId, false);
+      }
     </script>
   </body>
 </html>
