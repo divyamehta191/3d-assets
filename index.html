@@ -968,7 +968,8 @@
       const totalCountEl = document.getElementById("totalCount");
 
       const viewer = document.getElementById("viewer");
-      const viewerFrame = document.getElementById("viewerFrame");
+      const viewerStage = document.querySelector(".viewer-stage");
+      let viewerFrame = document.getElementById("viewerFrame");
       const viewerTitle = document.getElementById("viewerTitle");
       const viewerTag = document.getElementById("viewerTag");
       const openNewTab = document.getElementById("openNewTab");
@@ -1160,9 +1161,23 @@
           .replace(/"/g, "&quot;");
       }
 
-      viewerFrame.addEventListener("load", () => {
-        if (currentAssetId) viewerFrame.classList.add("loaded");
-      });
+      function mountViewerFrame(src) {
+        if (viewerFrame) {
+          viewerFrame.remove();
+          viewerFrame = null;
+        }
+        if (!src) return;
+        const frame = document.createElement("iframe");
+        frame.id = "viewerFrame";
+        frame.className = "viewer-frame";
+        frame.allow = "fullscreen; autoplay; xr-spatial-tracking";
+        frame.addEventListener("load", () => {
+          if (currentAssetId && viewerFrame === frame) frame.classList.add("loaded");
+        });
+        frame.src = src;
+        viewerStage.insertBefore(frame, viewerNotice);
+        viewerFrame = frame;
+      }
 
       function openAsset(id, pushHash = true) {
         const asset = ASSETS.find((a) => a.id === id);
@@ -1175,10 +1190,9 @@
         viewerTitle.textContent = asset.name;
         viewerTag.textContent = asset.tag;
         openNewTab.href = asset.href;
-        viewerFrame.classList.remove("loaded");
 
         if (asset.notice) {
-          viewerFrame.src = "about:blank";
+          mountViewerFrame(null);
           noticeTitle.textContent = asset.notice.title;
           noticeDesc.textContent = asset.notice.desc;
           noticeCode.textContent = asset.notice.code || "";
@@ -1187,7 +1201,7 @@
           viewerNotice.classList.add("visible");
         } else {
           viewerNotice.classList.remove("visible");
-          viewerFrame.src = asset.href;
+          mountViewerFrame(asset.href);
         }
 
         viewer.classList.add("open");
@@ -1195,7 +1209,7 @@
         document.body.classList.add("viewer-open");
 
         if (pushHash && location.hash !== `#${asset.id}`) {
-          history.pushState(null, "", `#${asset.id}`);
+          history.pushState({ assetId: asset.id }, "", `#${asset.id}`);
         }
       }
 
@@ -1204,11 +1218,11 @@
         viewer.classList.remove("open");
         viewer.setAttribute("aria-hidden", "true");
         document.body.classList.remove("viewer-open");
-        viewerFrame.src = "about:blank";
+        mountViewerFrame(null);
         viewerNotice.classList.remove("visible");
 
         if (pushHash && location.hash) {
-          history.pushState(null, "", location.pathname + location.search);
+          history.replaceState(null, "", location.pathname + location.search);
         }
       }
 
@@ -1257,14 +1271,17 @@
         if (e.key === "ArrowRight") stepAsset(1);
       });
 
-      window.addEventListener("hashchange", () => {
+      function syncFromHash() {
         const id = location.hash.replace(/^#/, "");
         if (id && ASSETS.some((a) => a.id === id)) {
-          openAsset(id, false);
+          if (currentAssetId !== id) openAsset(id, false);
         } else if (currentAssetId) {
           closeViewer(false);
         }
-      });
+      }
+
+      window.addEventListener("popstate", syncFromHash);
+      window.addEventListener("hashchange", syncFromHash);
 
       updateCounts();
       renderCards();
