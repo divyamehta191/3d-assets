@@ -168,7 +168,4 @@ navLinks.forEach((link) => {
   window.addEventListener(type, () => runs.forEach(prime), { passive: true });
 });
 
-if (location.pathname !== "/filmora/" && location.pathname !== "/filmora") {
-  history.replaceState(null, "", "/filmora/");
-}
 requestAnimationFrame(tick);

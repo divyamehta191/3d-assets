@@ -2,6 +2,8 @@
 /*
 # ...except these web asset folders and this ignore file
 !/.gitignore
+!/index.html
+!/README.md
 !/aashish-ride/
 !/apiant/
 !/attractors-particles/

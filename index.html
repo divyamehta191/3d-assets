@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Assets — Catalog</title>
+    <style>
+      :root {
+        --bg: #0b0c10;
+        --card: #14161d;
+        --line: #232733;
+        --text: #e8eaf0;
+        --muted: #8b90a0;
+        --accent: #7aa2ff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+      header {
+        padding: 48px 32px 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      h1 { margin: 0 0 8px; font-size: 32px; font-weight: 600; }
+      header p { margin: 0; color: var(--muted); }
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+      .filters button {
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 14px;
+        font: inherit;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      .filters button.active {
+        color: var(--text);
+        border-color: var(--accent);
+      }
+      main {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px 32px 64px;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 16px;
+      }
+      a.card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 18px;
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 0.15s, transform 0.15s;
+      }
+      a.card:hover { border-color: var(--accent); transform: translateY(-2px); }
+      a.card .name { font-weight: 600; font-size: 16px; }
+      a.card .folder { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--accent); }
+      a.card .desc { color: var(--muted); font-size: 13px; line-height: 1.45; }
+      a.card .tag {
+        margin-top: auto;
+        align-self: flex-start;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        padding: 2px 6px;
+      }
+      a.card.warn .tag { color: #ffb86b; border-color: #5a4220; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>3D Assets</h1>
+      <p>Open any card to view that asset. Each folder is self-contained — copy it into your site as-is.</p>
+      <div class="filters">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="webgl">WebGL / 3D</button>
+        <button data-filter="video">Video / Film</button>
+        <button data-filter="site">Landing pages</button>
+      </div>
+    </header>
+
+    <main id="grid">
+      <a class="card" data-cat="webgl" href="./black-hole/index.html">
+        <span class="folder">black-hole/</span>
+        <span class="name">Black Hole</span>
+        <span class="desc">Interactive 3D singularity with accretion disc, Doppler beaming and screen-space lensing.</span>
+        <span class="tag">Three.js</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./my-room-in-3d/index.html">
+        <span class="folder">my-room-in-3d/</span>
+        <span class="name">My Room in 3D</span>
+        <span class="desc">Isometric room diorama with lamps, a spinning chair and switchable monitor modes.</span>
+        <span class="tag">Three.js</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./organic-sphere/index.html">
+        <span class="folder">organic-sphere/</span>
+        <span class="name">Organic Sphere</span>
+        <span class="desc">Noise-displaced sphere with Fresnel rim, two coloured lights and bloom.</span>
+        <span class="tag">Three.js · GLSL</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./attractors-particles/index.html">
+        <span class="folder">attractors-particles/</span>
+        <span class="name">Attractors Particles</span>
+        <span class="desc">GPU compute simulation of 262,144 particles pulled around three attractors.</span>
+        <span class="tag">Three.js · GPGPU</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./webgl-fluid/index.html">
+        <span class="folder">webgl-fluid/</span>
+        <span class="name">WebGL Fluid</span>
+        <span class="desc">Real-time Navier-Stokes fluid solver with vorticity and bloom. Pure WebGL2, no libraries.</span>
+        <span class="tag">WebGL2</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./ocean-shader/index.html">
+        <span class="folder">ocean-shader/</span>
+        <span class="name">Ocean Shader</span>
+        <span class="desc">Sky, planar reflections and animated waves.</span>
+        <span class="tag">Three.js</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./gpgpu-birds/index.html">
+        <span class="folder">gpgpu-birds/</span>
+        <span class="name">GPGPU Birds</span>
+        <span class="desc">1,024 boids flocking on the GPU, with themes and a scatter button.</span>
+        <span class="tag">Three.js · GPGPU</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./aviator-flight/index.html">
+        <span class="folder">aviator-flight/</span>
+        <span class="name">Aviator Flight</span>
+        <span class="desc">Low-poly plane flying over islands. Steer with the mouse. Pure Three.js code.</span>
+        <span class="tag">Three.js</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./bruno-drive/index.html">
+        <span class="folder">bruno-drive/</span>
+        <span class="name">Bruno's Drive</span>
+        <span class="desc">Drive a truck around a park at sunset. WASD or arrows to drive. Homage to bruno-simon.com.</span>
+        <span class="tag">Three.js</span>
+      </a>
+      <a class="card" data-cat="webgl" href="./orbit-fluid/index.html">
+        <span class="folder">orbit-fluid/</span>
+        <span class="name">Orbit Fluid</span>
+        <span class="desc">Orbit intro with a planet limb, fluid clouds and atmosphere glow. Scroll to descend.</span>
+        <span class="tag">Three.js</span>
+      </a>
+      <a class="card warn" data-cat="webgl" href="./solar-orrery/index.html">
+        <span class="folder">solar-orrery/</span>
+        <span class="name">Solar Orrery</span>
+        <span class="desc">Solar system model. Its main.js file is missing, so the scene will not run yet.</span>
+        <span class="tag">Incomplete</span>
+      </a>
+      <a class="card" data-cat="video" href="./filmora/index.html">
+        <span class="folder">filmora/</span>
+        <span class="name">Filmora</span>
+        <span class="desc">Keyframe, tracking, speed, split screen, effects and mask. Six full-screen sections.</span>
+        <span class="tag">Scroll film</span>
+      </a>
+      <a class="card" data-cat="video" href="./filmora-edit/index.html">
+        <span class="folder">filmora-edit/</span>
+        <span class="name">Filmora Edit</span>
+        <span class="desc">Edit, audio, colour, effects and creativity in one full-screen film.</span>
+        <span class="tag">Scroll film</span>
+      </a>
+      <a class="card" data-cat="video" href="./cementing-a-nation/index.html">
+        <span class="folder">cementing-a-nation/</span>
+        <span class="name">Cementing a Nation</span>
+        <span class="desc">Cinematic film site with the Dalmia logo and finale. Includes serve.py.</span>
+        <span class="tag">Film</span>
+      </a>
+      <a class="card" data-cat="video" href="./space-pollution/index.html">
+        <span class="folder">space-pollution/</span>
+        <span class="name">NASA Making-Of</span>
+        <span class="desc">Smart Earth Protection. Cinematic look at Earth and the debris around it.</span>
+        <span class="tag">Film</span>
+      </a>
+      <a class="card" data-cat="video" href="./websline/index.html">
+        <span class="folder">websline/</span>
+        <span class="name">Websline</span>
+        <span class="desc">Connects the hotel, its systems and its marketing. Video hero.</span>
+        <span class="tag">Film</span>
+      </a>
+      <a class="card" data-cat="site" href="./apiant/index.html">
+        <span class="folder">apiant/</span>
+        <span class="name">APIANT</span>
+        <span class="desc">Landing page: tell your AI agent to build the integration. Video hero.</span>
+        <span class="tag">Landing page</span>
+      </a>
+      <a class="card" data-cat="site" href="./aashish-ride/index.html">
+        <span class="folder">aashish-ride/</span>
+        <span class="name">Aashish Pandey</span>
+        <span class="desc">Portfolio for a project manager and Shopify developer.</span>
+        <span class="tag">Portfolio</span>
+      </a>
+      <a class="card" data-cat="site" href="./robin-capital/index.html">
+        <span class="folder">robin-capital/</span>
+        <span class="name">Robin Capital</span>
+        <span class="desc">"In founders we trust." Animated bird, feather and wordmark.</span>
+        <span class="tag">Landing page</span>
+      </a>
+      <a class="card" data-cat="site" href="./bruno-folio-2025/readme.md">
+        <span class="folder">bruno-folio-2025/</span>
+        <span class="name">Folio 2025</span>
+        <span class="desc">Vite + Three.js portfolio game. Needs npm install and npm run dev — see its readme.</span>
+        <span class="tag">Vite project</span>
+      </a>
+    </main>
+
+    <script>
+      const buttons = document.querySelectorAll(".filters button");
+      const cards = document.querySelectorAll("#grid .card");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          buttons.forEach((b) => b.classList.toggle("active", b === btn));
+          const f = btn.dataset.filter;
+          cards.forEach((c) => {
+            c.hidden = f !== "all" && c.dataset.cat !== f;
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
