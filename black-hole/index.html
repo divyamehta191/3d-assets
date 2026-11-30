@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Black Hole — Interactive 3D Singularity</title>
+    <meta
+      name="description"
+      content="Real-time WebGL black hole with swirling accretion disc, relativistic Doppler beaming, and screen-space gravitational lensing."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="hud-top">
+      <div class="brand">
+        <span class="badge">WEBGL · GLSL</span>
+        <h1>Black Hole</h1>
+        <p>Gravitational lensing &amp; relativistic accretion disc</p>
+      </div>
+
+      <button
+        id="toggle-controls"
+        class="pill-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="controls-panel"
+      >
+        <span class="dot"></span>
+        <span>Controls</span>
+      </button>
+    </header>
+
+    <aside id="controls-panel" class="controls-panel" hidden>
+      <div class="control-group">
+        <div class="control-label">
+          <label for="spin-range">Accretion Spin</label>
+          <span id="spin-value" class="mono">1.00×</span>
+        </div>
+        <input id="spin-range" type="range" min="0" max="2.5" step="0.05" value="1" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <label for="lens-range">Gravitational Lensing</label>
+          <span id="lens-value" class="mono">1.00</span>
+        </div>
+        <input id="lens-range" type="range" min="0" max="2" step="0.05" value="1" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <label for="bloom-range">Photon Glow</label>
+          <span id="bloom-value" class="mono">1.00</span>
+        </div>
+        <input id="bloom-range" type="range" min="0.2" max="2" step="0.05" value="1" />
+      </div>
+
+      <div class="control-group">
+        <div class="control-label">
+          <span>Spectral Palette</span>
+        </div>
+        <div class="presets" role="group" aria-label="Color presets">
+          <button type="button" class="preset active" data-preset="amber">Solar</button>
+          <button type="button" class="preset" data-preset="violet">Violet</button>
+          <button type="button" class="preset" data-preset="quasar">Quasar</button>
+          <button type="button" class="preset" data-preset="crimson">Crimson</button>
+        </div>
+      </div>
+
+      <button id="reset-view" class="reset-btn" type="button">Reset Camera</button>
+    </aside>
+
+    <footer class="hud-bottom">
+      <span>Drag to orbit</span>
+      <span class="sep">·</span>
+      <span>Scroll to zoom</span>
+      <span class="sep">·</span>
+      <span>Double-click to reset</span>
+    </footer>
+
+    <script src="three.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attractors Particles — GPU Compute Simulation</title>
+    <meta
+      name="description"
+      content="Real-time 262,144-particle GPU gravitational attractors simulation with interactive 3D attractor gizmos, spinning vortex physics, and live parameters."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="info">
+      <div class="title-row">
+        <span class="brand-tag">three.js</span>
+        <h1>Attractors Particles</h1>
+      </div>
+      <p>262,144 GPU Particles · Drag attractors to rotate or move</p>
+    </header>
+
+    <aside class="inspector">
+      <button id="toggle-inspector" class="inspector-header" type="button" aria-expanded="true">
+        <span>Parameters</span>
+        <span class="chev">▾</span>
+      </button>
+
+      <div id="inspector-body" class="inspector-body">
+        <div class="row">
+          <label for="attractorMass">attractorMassExp</label>
+          <input id="attractorMass" type="range" min="1" max="10" step="1" value="7" />
+          <span id="attractorMassVal" class="val">7</span>
+        </div>
+
+        <div class="row">
+          <label for="particleMass">particleMassExp</label>
+          <input id="particleMass" type="range" min="1" max="10" step="1" value="4" />
+          <span id="particleMassVal" class="val">4</span>
+        </div>
+
+        <div class="row">
+          <label for="maxSpeed">maxSpeed</label>
+          <input id="maxSpeed" type="range" min="0.5" max="12" step="0.05" value="8" />
+          <span id="maxSpeedVal" class="val">8.00</span>
+        </div>
+
+        <div class="row">
+          <label for="damping">velocityDamping</label>
+          <input id="damping" type="range" min="0" max="0.1" step="0.001" value="0.1" />
+          <span id="dampingVal" class="val">0.100</span>
+        </div>
+
+        <div class="row">
+          <label for="spin">spinningStrength</label>
+          <input id="spin" type="range" min="0" max="10" step="0.05" value="2.75" />
+          <span id="spinVal" class="val">2.75</span>
+        </div>
+
+        <div class="row">
+          <label for="scale">scale</label>
+          <input id="scale" type="range" min="0.002" max="0.03" step="0.001" value="0.008" />
+          <span id="scaleVal" class="val">0.008</span>
+        </div>
+
+        <div class="row">
+          <label for="bound">boundHalfExtent</label>
+          <input id="bound" type="range" min="2" max="20" step="0.1" value="8" />
+          <span id="boundVal" class="val">8.0</span>
+        </div>
+
+        <div class="row color-row">
+          <label for="colorA">colorA</label>
+          <input id="colorA" type="color" value="#5900ff" />
+          <span id="colorAVal" class="val">#5900ff</span>
+        </div>
+
+        <div class="row color-row">
+          <label for="colorB">colorB</label>
+          <input id="colorB" type="color" value="#ffa575" />
+          <span id="colorBVal" class="val">#ffa575</span>
+        </div>
+
+        <div class="row select-row">
+          <label for="controlsMode">controlsMode</label>
+          <select id="controlsMode">
+            <option value="rotate" selected>rotate</option>
+            <option value="translate">translate</option>
+            <option value="none">none</option>
+          </select>
+        </div>
+
+        <div class="row check-row">
+          <label for="helperVisible">helperVisible</label>
+          <input id="helperVisible" type="checkbox" checked />
+        </div>
+
+        <button id="reset-btn" class="reset-btn" type="button">reset</button>
+      </div>
+    </aside>
+
+    <script src="three.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

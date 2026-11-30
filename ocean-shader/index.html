@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>WebGL Ocean Shader — Sky, Reflections &amp; Waves</title>
+    <meta
+      name="description"
+      content="Real-time Three.js WebGL ocean shader with planar reflections, procedural animated wave normals, Rayleigh/Mie atmospheric sky, clouds, and floating cube."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="info">
+      <span class="brand">three.js</span>
+      <span>— webgl ocean</span>
+    </header>
+
+    <aside class="gui">
+      <button id="toggle-gui" class="gui-header" type="button" aria-expanded="false">
+        <span>Controls</span>
+        <span class="chev">▾</span>
+      </button>
+
+      <div id="gui-body" class="gui-body" hidden>
+        <div class="section-title">Sky</div>
+        <div class="row">
+          <label for="elevation">elevation</label>
+          <input id="elevation" type="range" min="0" max="90" step="0.1" value="2" />
+          <span id="elevationVal" class="val">2.0</span>
+        </div>
+        <div class="row">
+          <label for="azimuth">azimuth</label>
+          <input id="azimuth" type="range" min="-180" max="180" step="0.5" value="180" />
+          <span id="azimuthVal" class="val">180.0</span>
+        </div>
+        <div class="row">
+          <label for="exposure">exposure</label>
+          <input id="exposure" type="range" min="0.15" max="1.6" step="0.01" value="0.5" />
+          <span id="exposureVal" class="val">0.50</span>
+        </div>
+
+        <div class="section-title">Water</div>
+        <div class="row">
+          <label for="distortionScale">distortionScale</label>
+          <input id="distortionScale" type="range" min="0" max="8" step="0.1" value="3.7" />
+          <span id="distortionScaleVal" class="val">3.7</span>
+        </div>
+        <div class="row">
+          <label for="waterSize">size</label>
+          <input id="waterSize" type="range" min="0.2" max="5" step="0.1" value="1.0" />
+          <span id="waterSizeVal" class="val">1.0</span>
+        </div>
+
+        <div class="section-title">Clouds</div>
+        <div class="row">
+          <label for="cloudCoverage">coverage</label>
+          <input id="cloudCoverage" type="range" min="0" max="1" step="0.01" value="0.4" />
+          <span id="cloudCoverageVal" class="val">0.40</span>
+        </div>
+        <div class="row">
+          <label for="cloudDensity">density</label>
+          <input id="cloudDensity" type="range" min="0" max="1" step="0.01" value="0.5" />
+          <span id="cloudDensityVal" class="val">0.50</span>
+        </div>
+      </div>
+    </aside>
+
+    <script src="three.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

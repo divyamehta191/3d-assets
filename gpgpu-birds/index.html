@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <title>WebGL GPGPU Birds — Boids Flocking Simulation</title>
+    <meta
+      name="description"
+      content="Real-time Three.js GPGPU Boids bird flocking simulation with 1,024 animated wing-flapping origami birds and interactive mouse predator."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="info">
+      <div class="title-row">
+        <span class="brand">three.js</span>
+        <span>— webgl gpgpu birds</span>
+      </div>
+      <p>Move mouse to disturb birds · Drag to orbit</p>
+    </header>
+
+    <aside class="gui">
+      <button id="toggle-gui" class="gui-header" type="button" aria-expanded="false">
+        <span>Flock Controls</span>
+        <span class="chev">▾</span>
+      </button>
+
+      <div id="gui-body" class="gui-body" hidden>
+        <div class="row">
+          <label for="separation">separation</label>
+          <input id="separation" type="range" min="1" max="100" step="1" value="20" />
+          <span id="separationVal" class="val">20</span>
+        </div>
+
+        <div class="row">
+          <label for="alignment">alignment</label>
+          <input id="alignment" type="range" min="1" max="100" step="1" value="20" />
+          <span id="alignmentVal" class="val">20</span>
+        </div>
+
+        <div class="row">
+          <label for="cohesion">cohesion</label>
+          <input id="cohesion" type="range" min="1" max="100" step="1" value="20" />
+          <span id="cohesionVal" class="val">20</span>
+        </div>
+
+        <div class="row">
+          <label for="freedom">freedom</label>
+          <input id="freedom" type="range" min="0" max="1" step="0.05" value="0.75" />
+          <span id="freedomVal" class="val">0.75</span>
+        </div>
+
+        <div class="row select-row">
+          <label for="theme">theme</label>
+          <select id="theme">
+            <option value="classic" selected>Classic White</option>
+            <option value="dusk">Warm Dusk</option>
+            <option value="night">Midnight</option>
+          </select>
+        </div>
+
+        <button id="scatter-btn" class="action-btn" type="button">Scatter Flock</button>
+      </div>
+    </aside>
+
+    <script src="three.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

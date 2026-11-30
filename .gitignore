@@ -1,0 +1,14 @@
+# Ignore everything at the top level by default...
+/*
+# ...except these web assets and this ignore file
+!/.gitignore
+!/black-hole/
+!/my-room-in-3d/
+!/organic-sphere/
+!/attractors-particles/
+!/webgl-fluid/
+!/ocean-shader/
+!/gpgpu-birds/
+
+# OS / editor junk
+.DS_Store

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Room in 3D — Interactive Isometric Studio</title>
+    <meta
+      name="description"
+      content="Interactive 3D isometric developer room diorama with live glowing monitors, steaming coffee, dynamic day/sunset/night lighting, and clickable props."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="hud-top">
+      <div class="brand">
+        <span class="badge">THREE.JS · DIORAMA</span>
+        <h1>My Room in 3D</h1>
+        <p>Click the monitor, lamps, or chair to interact</p>
+      </div>
+
+      <div class="top-actions">
+        <div class="mode-switch" role="group" aria-label="Time of day">
+          <button type="button" class="mode-btn active" data-mode="night">Night</button>
+          <button type="button" class="mode-btn" data-mode="sunset">Sunset</button>
+          <button type="button" class="mode-btn" data-mode="day">Day</button>
+        </div>
+        <button
+          id="toggle-controls"
+          class="pill-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="controls-panel"
+        >
+          <span class="dot"></span>
+          <span>Studio</span>
+        </button>
+      </div>
+    </header>
+
+    <aside id="controls-panel" class="controls-panel" hidden>
+      <div class="control-group">
+        <span class="control-label">LED Accent Color</span>
+        <div class="swatches" role="group" aria-label="LED Accent Color">
+          <button type="button" class="swatch active" data-led="#9b6bff" style="--c:#9b6bff" title="Violet"></button>
+          <button type="button" class="swatch" data-led="#38e8ff" style="--c:#38e8ff" title="Cyan"></button>
+          <button type="button" class="swatch" data-led="#ff9d42" style="--c:#ff9d42" title="Amber"></button>
+          <button type="button" class="swatch" data-led="#ff4d94" style="--c:#ff4d94" title="Rose"></button>
+          <button type="button" class="swatch" data-led="#4dff9b" style="--c:#4dff9b" title="Mint"></button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">Interactive Toggles</span>
+        <div class="toggle-grid">
+          <button id="btn-desk-lamp" type="button" class="toggle-chip active">Desk Lamp</button>
+          <button id="btn-bed-lamp" type="button" class="toggle-chip active">Bed Lamp</button>
+          <button id="btn-screen" type="button" class="toggle-chip">Cycle Screen</button>
+          <button id="btn-chair" type="button" class="toggle-chip">Spin Chair</button>
+        </div>
+      </div>
+
+      <button id="reset-view" class="reset-btn" type="button">Reset Camera</button>
+    </aside>
+
+    <div id="tooltip" class="tooltip" hidden></div>
+
+    <footer class="hud-bottom">
+      <span>Drag to orbit</span>
+      <span class="sep">·</span>
+      <span>Scroll to zoom</span>
+      <span class="sep">·</span>
+      <span>Click props to interact</span>
+    </footer>
+
+    <script src="three.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
