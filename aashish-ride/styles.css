@@ -92,10 +92,11 @@ a {
   top: 0;
   left: 0;
   right: 0;
-  padding: calc(env(safe-area-inset-top, 0px) + 12px) 12px 0;
+  padding: calc(env(safe-area-inset-top, 0px) + 10px) 10px 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 6px;
   pointer-events: none;
 }
 
@@ -111,9 +112,9 @@ a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  height: 44px;
-  padding: 0 4px 0 16px;
+  gap: 10px;
+  height: 34px;
+  padding: 0 3px 0 12px;
 }
 
 .brand {
@@ -122,7 +123,7 @@ a {
   padding: 0;
   cursor: pointer;
   font-family: "Cormorant Garamond", serif;
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1;
   color: #fff6ea;
@@ -132,13 +133,13 @@ a {
 .portfolio {
   display: flex;
   align-items: center;
-  height: 36px;
-  padding: 0 14px;
+  height: 27px;
+  padding: 0 11px;
   border-radius: 999px;
   background: #f5b867;
   color: #1a1420;
   font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
+  font-size: 9px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -147,21 +148,21 @@ a {
 
 .subbar {
   display: flex;
-  gap: 4px;
+  gap: 3px;
   align-items: center;
-  padding: 4px;
+  padding: 3px;
 }
 
 .chip {
-  flex: 1;
-  height: 36px;
-  padding: 0 10px;
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 1px solid rgba(255, 240, 220, 0.3);
   background: transparent;
   color: #f3ead9;
   font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
+  font-size: 9px;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -173,8 +174,8 @@ a {
 }
 
 .dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: rgba(255, 236, 210, 0.35);
 }
