@@ -1,0 +1,143 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #111;
+}
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+  color: #f7f4ef;
+  background: #141414;
+  font-family: Futura, "Futura PT", "Trebuchet MS", "Avenir Next", sans-serif;
+}
+
+.paper {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.brand {
+  position: absolute;
+  z-index: 3;
+  top: 46px;
+  left: 40px;
+  display: block;
+  width: 49px;
+  height: 44px;
+}
+
+.brand img {
+  display: block;
+  width: 49px;
+  height: 44px;
+}
+
+.menu {
+  position: absolute;
+  z-index: 3;
+  top: 40px;
+  right: 56px;
+  width: 56px;
+  height: 56px;
+}
+
+.menu i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: #fff;
+  border-radius: 20px;
+  transform: rotate(45deg);
+}
+
+.menu i:nth-child(1) { top: 11px; left: 11px; }
+.menu i:nth-child(2) { top: 11px; right: 11px; }
+.menu i:nth-child(3) { bottom: 11px; left: 11px; }
+.menu i:nth-child(4) { bottom: 11px; right: 11px; }
+
+.side-line {
+  position: absolute;
+  z-index: 3;
+  top: 32%;
+  right: 64px;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.6em;
+  line-height: 1;
+}
+
+.birds {
+  position: absolute;
+  z-index: 2;
+  top: 29.7%;
+  left: 50%;
+  width: 400px;
+  height: 365px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.flight,
+.feather {
+  position: absolute;
+  pointer-events: none;
+}
+
+.flight {
+  top: 30%;
+  left: -65%;
+  width: 1453px;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+.feather {
+  top: calc(49.0411% - 179px);
+  left: calc(49.75% - 196px);
+  width: 392px;
+  height: 358px;
+  object-fit: contain;
+  opacity: 0;
+}
+
+.birds.is-landed .flight { opacity: 0; }
+.birds.is-landed .feather { opacity: 1; }
+
+.wordmark {
+  position: absolute;
+  z-index: 3;
+  top: 40%;
+  left: 50%;
+  width: min(437px, 62vw);
+  transform: translateX(-50%);
+}
+
+.wordmark svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 800px) {
+  .brand { top: 22px; left: 16px; }
+  .menu { top: 16px; right: 16px; }
+  .side-line { right: 22px; font-size: 11px; letter-spacing: 0.42em; }
+  .birds { top: 24%; transform: translateX(-50%) scale(0.72); }
+  .wordmark { top: 42%; width: min(320px, 78vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flight { display: none; }
+  .feather { opacity: 1; }
+}

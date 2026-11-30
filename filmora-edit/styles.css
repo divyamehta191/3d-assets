@@ -1,0 +1,82 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.film-run { height: 860svh; }
+
+.film-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  background: #000;
+}
+
+.cinematic-video,
+.film-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #000;
+}
+
+.cinematic-video { opacity: 0; }
+.film-run[data-ready="true"] .cinematic-video { opacity: 1; }
+.film-run[data-frame="true"] .film-poster { opacity: 0; }
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 2;
+  transform: translateX(-50%);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.82);
+  transition: opacity 0.4s ease;
+}
+
+.film-run.is-moving .scroll-cue {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.film-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  z-index: 2;
+}
+
+.film-progress-fill {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-run { height: 100svh; }
+  .scroll-cue { transition: none; }
+}

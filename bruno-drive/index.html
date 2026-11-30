@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bruno's — Drive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Nunito:wght@600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div class="title-mark" aria-hidden="true">BRUNO'S</div>
+
+    <div class="intro" id="intro">
+      <div class="intro-card">
+        <p class="eyebrow">Welcome!</p>
+        <h1>Drive around.</h1>
+        <p>
+          Pure-code homage to
+          <a href="https://bruno-simon.com/" target="_blank" rel="noreferrer"
+            >bruno-simon.com</a
+          >
+          (folio-2025 look: truck, park, sunset).
+        </p>
+        <button type="button" id="startBtn">Start driving</button>
+        <p class="keys">WASD / Arrows · Shift boost · Space jump · B brake · R reset</p>
+      </div>
+    </div>
+
+    <div class="hud" id="hud" hidden>
+      <p class="hint">WASD · Shift boost · Space jump · B brake · R</p>
+    </div>
+
+    <script src="three.min.js"></script>
+    <script src="main.js?v=2"></script>
+  </body>
+</html>

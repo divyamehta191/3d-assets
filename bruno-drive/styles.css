@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #2a1f3a;
+  font-family: "Nunito", system-ui, sans-serif;
+  color: #2a2a2a;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.title-mark {
+  position: fixed;
+  top: 18px;
+  left: 22px;
+  z-index: 3;
+  font-family: "Amatic SC", cursive;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 18px rgba(40, 20, 60, 0.45);
+  pointer-events: none;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  background: rgba(40, 28, 55, 0.45);
+  backdrop-filter: blur(8px);
+  transition: opacity 0.45s ease, visibility 0.45s;
+}
+
+.intro.is-gone {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-card {
+  width: min(420px, calc(100% - 40px));
+  padding: 28px 28px 22px;
+  border-radius: 18px;
+  background: rgba(255, 248, 240, 0.92);
+  box-shadow: 0 18px 50px rgba(20, 10, 40, 0.35);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-family: "Amatic SC", cursive;
+  font-size: 30px;
+  color: #7a6570;
+}
+
+.intro-card h1 {
+  margin: 0 0 10px;
+  font-family: "Amatic SC", cursive;
+  font-size: 54px;
+  line-height: 0.95;
+}
+
+.intro-card p {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #4a3f48;
+}
+
+.intro-card a {
+  color: #e0312a;
+  font-weight: 800;
+}
+
+#startBtn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 22px;
+  background: #e0312a;
+  color: #fff;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 24px rgba(224, 49, 42, 0.4);
+}
+
+.keys {
+  margin: 14px 0 0 !important;
+  font-size: 12px !important;
+  color: #7a6a72 !important;
+}
+
+.hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 22px;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.hint {
+  margin: 0;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(255, 248, 240, 0.82);
+  backdrop-filter: blur(8px);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(20, 10, 40, 0.2);
+}

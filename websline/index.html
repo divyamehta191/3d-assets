@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Websline</title>
+    <meta name="description" content="Websline connects the hotel, its systems, and its marketing." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#film" aria-label="Websline, home">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M4 13.5 14 5l10 8.5V23a1 1 0 0 1-1 1h-6.2v-6.2h-5.6V24H5a1 1 0 0 1-1-1Z" />
+        </svg>
+        <span>Websline</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#film" data-progress="0.08">Hotel</a>
+        <a href="#film" data-progress="0.24">Systeme</a>
+        <a href="#film" data-progress="0.74">Module</a>
+      </nav>
+      <a class="start" href="#film" data-progress="0.74">Mehr erfahren</a>
+    </header>
+
+    <section class="film-run" id="film" data-chapter="1">
+      <div class="film-sticky">
+        <img class="film-poster" src="poster.jpg" alt="" />
+        <video
+          class="cinematic-video"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          tabindex="-1"
+          src="websline-film.mp4#t=0.001"
+        ></video>
+
+        <div class="chapters">
+          <article class="chapter is-on" data-id="hotel">
+            <p>01 — Hotel</p>
+            <h1>One house.</h1>
+          </article>
+          <article class="chapter" data-id="connect" aria-hidden="true">
+            <p>02 — Connect</p>
+            <h1>Websites. Systems. Marketing.</h1>
+          </article>
+          <article class="chapter" data-id="system" aria-hidden="true">
+            <p>03 — System</p>
+            <h1>Your PMS, on Websline.</h1>
+          </article>
+          <article class="chapter" data-id="modules" aria-hidden="true">
+            <p>04 — Modules</p>
+            <h1>Quality, CRM, shop, controlling.</h1>
+          </article>
+        </div>
+
+        <div class="dock">
+          <p class="line">Hotel websites, hotel systems, and online marketing.</p>
+          <button class="scroll-cue" type="button">Scroll</button>
+          <div class="rail" role="tablist" aria-label="Film chapters">
+            <button class="chapter-button" type="button" data-progress="0.04" aria-current="true">Hotel</button>
+            <button class="chapter-button" type="button" data-progress="0.22">Connect</button>
+            <button class="chapter-button" type="button" data-progress="0.48">System</button>
+            <button class="chapter-button" type="button" data-progress="0.78">Modules</button>
+          </div>
+          <div class="film-progress" aria-hidden="true"><span class="film-progress-fill"></span></div>
+        </div>
+      </div>
+    </section>
+    <script src="main.js"></script>
+  </body>
+</html>

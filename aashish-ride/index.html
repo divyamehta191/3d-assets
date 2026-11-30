@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" class="lite">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aashish Pandey · Project Manager & Shopify Developer, Bangalore</title>
+    <meta name="theme-color" content="#0b1030" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip" href="https://aashishpandey.com/portfolio" target="_blank" rel="noreferrer"
+      >Skip the ride: go to the portfolio page</a
+    >
+
+    <div id="world-host" class="world-host" aria-hidden="true"></div>
+    <div class="vignette"></div>
+    <div class="grade" id="grade"></div>
+
+    <div class="scroll-track" aria-hidden="true"></div>
+
+    <div class="hud">
+      <div class="top-stack">
+        <div class="topbar">
+          <button type="button" class="brand" id="homeBtn">Aashish Pandey</button>
+          <a
+            class="portfolio"
+            href="https://aashishpandey.com/portfolio"
+            target="_blank"
+            rel="noreferrer"
+            >Portfolio <span>↗</span></a
+          >
+        </div>
+        <div class="subbar">
+          <button type="button" class="chip" id="exploreBtn">Explore</button>
+          <button type="button" class="chip" id="settingsBtn">
+            <span class="dot"></span>Settings
+          </button>
+        </div>
+      </div>
+
+      <section class="hero" id="hero">
+        <div class="meta">Bangalore · 12.97° N · dusk</div>
+        <h1>Aashish Pandey</h1>
+        <div class="role">Project Manager · Creative Technologist · Explorer</div>
+        <p class="blurb">
+          I take messy, multi-market, multi-team digital work and get it shipped. After hours I
+          flash custom ROMs onto old smartwatches to see what they can become. Ride along.
+        </p>
+        <div class="cta">
+          <span>Scroll to ride</span>
+          <span class="cta-line"></span>
+          <button type="button" id="autoBtn">▷ Or take the 2-min auto tour</button>
+        </div>
+      </section>
+
+      <div class="stop-bar" id="stopBar">
+        <button type="button" class="nav-round" id="prevBtn" aria-label="Previous stop">◀</button>
+        <div class="stop-mid">
+          <span class="stop-label" id="stopLabel">00 · Bangalore</span>
+          <div class="dots" id="dots"></div>
+        </div>
+        <button type="button" class="nav-round next" id="nextBtn" aria-label="Next stop">▶</button>
+      </div>
+
+      <aside class="panel" id="panel" hidden>
+        <div class="panel-top">
+          <span id="panelStop">Stop 01 / 09</span>
+          <span id="panelKm">KM 0000</span>
+          <button type="button" id="closePanel" aria-label="Close">×</button>
+        </div>
+        <div class="panel-client" id="panelClient"></div>
+        <h2 id="panelTitle"></h2>
+        <div class="panel-meta" id="panelMeta"></div>
+        <p id="panelBody"></p>
+        <div class="stats" id="panelStats"></div>
+        <a
+          class="story"
+          id="panelLink"
+          href="https://aashishpandey.com/"
+          target="_blank"
+          rel="noreferrer"
+          >Read the full story ↓</a
+        >
+      </aside>
+
+      <div class="watch" id="watch">
+        <div class="strap top"></div>
+        <div class="strap bot"></div>
+        <div class="bezel"></div>
+        <button type="button" class="crown" id="crownBtn" title="Crown: next stop"></button>
+        <button type="button" class="sidebtn" id="sideBtn" title="Previous stop"></button>
+        <div class="ring" id="watchRing"></div>
+        <div class="ticks"></div>
+        <button type="button" class="face" id="watchFace" aria-label="Watch face">
+          <span class="w-way">Waypoint</span>
+          <span class="w-arrow">↑</span>
+          <span class="w-place" id="watchPlace">Bangalore</span>
+          <span class="w-hint" id="watchHint">SCROLL TO RIDE</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="boot" id="boot">
+      <p>Warming up the engine…</p>
+      <div class="boot-bar"><i id="bootFill"></i></div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

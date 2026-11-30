@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>APIANT</title>
+    <meta name="description" content="Tell your AI agent to build the integration. It ships to production." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#film" aria-label="APIANT, home">
+        <svg viewBox="0 0 28 28" aria-hidden="true">
+          <path d="M4.5 23.5 14 4.5l9.5 19h-4.2L14 13.2l-5.3 10.3Z" />
+        </svg>
+        <span>APIANT</span>
+      </a>
+      <nav class="links" aria-label="Primary">
+        <a href="#film" data-progress="0.08">Product</a>
+        <a href="#film" data-progress="0.36">Platform</a>
+        <a href="#film" data-progress="0.72">Customers</a>
+      </nav>
+      <a class="start" href="#film" data-progress="0.9">Start Building</a>
+    </header>
+
+    <section class="film-run" id="film" data-chapter="1">
+      <div class="film-sticky">
+        <img class="film-poster" src="poster.jpg" alt="" />
+        <video
+          class="cinematic-video"
+          muted
+          playsinline
+          webkit-playsinline
+          preload="auto"
+          disablepictureinpicture
+          tabindex="-1"
+          src="apiant-film.mp4#t=0.001"
+        ></video>
+        <div class="shade"></div>
+
+        <div class="chapters">
+          <article class="chapter is-on" data-id="connect">
+            <p>01 — Connect</p>
+            <h1>Any app. One flow.</h1>
+          </article>
+          <article class="chapter" data-id="build" aria-hidden="true">
+            <p>02 — Build</p>
+            <h1>The agent assembles it.</h1>
+          </article>
+          <article class="chapter" data-id="test" aria-hidden="true">
+            <p>03 — Test</p>
+            <h1>Every path, before it ships.</h1>
+          </article>
+          <article class="chapter" data-id="ship" aria-hidden="true">
+            <p>04 — Ship</p>
+            <h1>ShopConnect. ZoomConnect. CRMConnect.</h1>
+          </article>
+        </div>
+
+        <div class="dock">
+          <p class="line">Tell your AI agent to build the integration.</p>
+          <button class="scroll-cue" type="button">Scroll</button>
+          <div class="rail" role="tablist" aria-label="Film chapters">
+            <button class="chapter-button" type="button" data-progress="0.06" aria-current="true">Connect</button>
+            <button class="chapter-button" type="button" data-progress="0.32">Build</button>
+            <button class="chapter-button" type="button" data-progress="0.54">Test</button>
+            <button class="chapter-button" type="button" data-progress="0.78">Ship</button>
+          </div>
+          <div class="film-progress" aria-hidden="true"><span class="film-progress-fill"></span></div>
+        </div>
+      </div>
+    </section>
+    <script src="main.js"></script>
+  </body>
+</html>

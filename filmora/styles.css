@@ -1,0 +1,108 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: Outfit, "Avenir Next", "Segoe UI", sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+.sections {
+  position: fixed;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding: 18px 20px;
+  pointer-events: none;
+}
+
+.sections a {
+  pointer-events: auto;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.82);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+}
+
+.sections a[aria-current="true"] { color: #53fbd5; }
+
+.film-run { height: 240svh; }
+
+.film-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: clip;
+  background: #000;
+}
+
+.cinematic-video,
+.film-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #000;
+}
+
+.cinematic-video { opacity: 0; }
+.film-run[data-ready="true"] .cinematic-video { opacity: 1; }
+.film-run[data-frame="true"] .film-poster { opacity: 0; }
+
+.scroll-cue {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  z-index: 2;
+  transform: translateX(-50%);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.86);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.4s ease;
+}
+
+.film-run.is-moving .scroll-cue {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.film-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.16);
+  z-index: 2;
+}
+
+.film-progress-fill {
+  display: block;
+  height: 100%;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+@media (max-width: 800px) {
+  .sections { gap: 12px; padding: 14px 10px; }
+  .sections a { font-size: 11px; }
+  .scroll-cue { bottom: 18px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-run { height: 100svh; }
+  .scroll-cue { transition: none; }
+}

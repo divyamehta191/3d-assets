@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Solar Orrery</title>
+    <meta
+      name="description"
+      content="Interactive solar system — click a planet to fly to it. Pure Three.js code."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="top">
+      <p class="kicker">Interactive model</p>
+      <h1>Solar Orrery</h1>
+    </header>
+
+    <nav class="list" id="list" aria-label="Bodies"></nav>
+
+    <aside class="card" id="card">
+      <p class="card-kicker" id="cardKicker">Overview</p>
+      <h2 id="cardName">The Solar System</h2>
+      <p id="cardInfo">Eight planets orbit the Sun. Click a planet to fly to it.</p>
+      <button id="reset" type="button">Back to overview</button>
+    </aside>
+
+    <p class="hint">Drag to orbit · scroll to zoom · click a body</p>
+
+    <script src="three.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>

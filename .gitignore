@@ -1,14 +1,30 @@
 # Ignore everything at the top level by default...
 /*
-# ...except these web assets and this ignore file
+# ...except these web asset folders and this ignore file
 !/.gitignore
-!/black-hole/
-!/my-room-in-3d/
-!/organic-sphere/
+!/aashish-ride/
+!/apiant/
 !/attractors-particles/
-!/webgl-fluid/
-!/ocean-shader/
+!/aviator-flight/
+!/black-hole/
+!/bruno-drive/
+!/bruno-folio-2025/
+!/cementing-a-nation/
+!/filmora/
+!/filmora-edit/
 !/gpgpu-birds/
+!/my-room-in-3d/
+!/ocean-shader/
+!/orbit-fluid/
+!/organic-sphere/
+!/robin-capital/
+!/solar-orrery/
+!/space-pollution/
+!/webgl-fluid/
+!/websline/
+
+# Generated / dependency folders (reinstall with npm install)
+node_modules/
 
 # OS / editor junk
 .DS_Store
